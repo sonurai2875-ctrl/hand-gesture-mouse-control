@@ -22,3 +22,30 @@ Ensure you have Python installed on your system along with a working webcam:
 
 ```bash
 python --version
+```
+
+## Quick Start
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sonurai2875-ctrl/hand-gesture-mouse-control.git
+cd hand-gesture-mouse-control
+
+###2.Install dependencies
+
+python -m pip install -r requirements.txt
+
+###3.Run the application
+
+python hand_mouse.py
+
+### 4. Exit the application
+
+Press `q` in the webcam window to exit.
+
+## Contributing
+
+Contributions are welcome!
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a Pull Request.
