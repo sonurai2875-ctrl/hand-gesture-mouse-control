@@ -2,8 +2,9 @@ from pathlib import Path
 import pyautogui
 import cv2
 import mediapipe as mp
-import math
 import time
+
+from gesture import landmark_distance
 
 click_start_time=None
 click_times=[]
@@ -83,10 +84,7 @@ with mp.tasks.vision.HandLandmarker.create_from_options(options) as hand_landmar
                     1 if hand_landmarks[i].y < hand_landmarks[i - 2].y else 0
                     for i in [8, 12, 16, 20]
                 ]
-                #distcance between thumb and index finger
-                distance = math.hypot(
-                    index_tip.x - thumb_tip.x, index_tip.y - thumb_tip.y
-                )
+                distance = landmark_distance(index_tip, thumb_tip)
                 if distance < pinch_threshold:
                     if not freeze_mode:
                         freeze_mode = True

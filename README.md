@@ -44,6 +44,12 @@ python hand_mouse.py
 
 Press `q` in the webcam window to exit.
 
+## Test the pinch distance
+
+From the repository root, run `python -m unittest -v test_gesture` with
+Python 3. The tests use synthetic landmarks and only the standard library.
+They do not open the webcam, load the model or move the mouse.
+
 ## Contributing
 
 Contributions are welcome!
